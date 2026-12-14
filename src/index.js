@@ -66,7 +66,11 @@ function escapeHtml(value) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname === "/health") {\n      return Response.json({ service: "TCErrorPages", status: "ok" }, { headers: { "cache-control": "no-store", "x-tc-error-service": "TCErrorPages" } });\n    }\n\n    if (request.method !== "GET" && request.method !== "HEAD") {
+    if (url.pathname === "/health") {
+      return Response.json({ service: "TCErrorPages", status: "ok" }, { headers: { "cache-control": "no-store", "x-tc-error-service": "TCErrorPages" } });
+    }
+
+    if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } });
     }
 
